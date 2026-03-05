@@ -1,0 +1,27 @@
+package com.pia.orbitant.partymanagement.event.individual.payload;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.pia.orbitant.partymanagement.entity.individual.Individual;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.springframework.validation.annotation.Validated;
+
+import javax.validation.Valid;
+
+@Getter
+@Setter
+@ApiModel(description = "The event data structure")
+@Validated
+@NoArgsConstructor
+@AllArgsConstructor
+public class IndividualRetrieveEventPayload {
+
+    @ApiModelProperty(value = "")
+    @Valid
+    @JsonProperty("individual")
+    private Individual individual = null;
+}

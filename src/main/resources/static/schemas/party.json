@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "description": "Generic Party structure used to define commonalities between sub concepts of Individual and Organization.",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier of the organization"
+    },
+    "href": {
+      "type": "string",
+      "description": "Hyperlink to access the organization"
+    },
+    "attachment": {
+      "type": "array",
+      "items": {
+        "$ref": "_definitions.json#/definitions/AttachmentRefOrValue"
+      }
+    },
+    "contactMedium": {
+      "type": "array",
+      "items": {
+        "$ref": "_definitions.json#/definitions/ContactMedium"
+      }
+    },
+    "creditRating": {
+      "type": "array",
+      "items": {
+        "$ref": "_definitions.json#/definitions/PartyCreditProfile"
+      }
+    },
+    "externalReference": {
+      "type": "array",
+      "items": {
+        "$ref": "_definitions.json#/definitions/ExternalReference"
+      }
+    },
+    "partyCharacteristic": {
+      "type": "array",
+      "items": {
+        "$ref": "_definitions.json#/definitions/Characteristic"
+      }
+    },
+    "relatedParty": {
+      "type": "array",
+      "items": {
+        "$ref": "_definitions.json#/definitions/RelatedParty"
+      }
+    },
+    "taxExemptionCertificate": {
+      "type": "array",
+      "items": {
+        "$ref": "_definitions.json#/definitions/TaxExemptionCertificate"
+      }
+    },
+    "marketSegment": {
+      "type": "array",
+      "items": {
+        "$ref": "_definitions.json#/definitions/MarketSegmentRef"
+      }
+    },
+    "@baseType": {
+      "type": "string",
+      "description": "When sub-classing, this defines the super-class"
+    },
+    "@schemaLocation": {
+      "type": "string",
+      "description": "A URI to a JSON-Schema file that defines additional attributes and relationships",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "When sub-classing, this defines the sub-class entity name"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

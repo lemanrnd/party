@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "description": "Ability of an individual to understand or converse in a language.",
+  "required": [
+    "languageCode",
+    "languageName"
+  ],
+  "properties": {
+    "isFavouriteLanguage": {
+      "type": "boolean",
+      "description": "A \u201ctrue\u201d value specifies whether the language is considered by the individual as his favourite one"
+    },
+    "languageCode": {
+      "type": "string",
+      "description": "Language code (RFC 5646)"
+    },
+    "languageName": {
+      "type": "string",
+      "description": "Language name"
+    },
+    "listeningProficiency": {
+      "type": "string",
+      "description": "Listening proficiency evaluated for this language"
+    },
+    "readingProficiency": {
+      "type": "string",
+      "description": "Reading proficiency evaluated for this language"
+    },
+    "speakingProficiency": {
+      "type": "string",
+      "description": "Speaking proficiency evaluated for this language"
+    },
+    "writingProficiency": {
+      "type": "string",
+      "description": "Writing proficiency evaluated for this language"
+    },
+    "validFor": {
+      "$ref": "_definitions.json#/definitions/TimePeriod"
+    },
+    "@baseType": {
+      "type": "string",
+      "description": "When sub-classing, this defines the super-class"
+    },
+    "@schemaLocation": {
+      "type": "string",
+      "description": "A URI to a JSON-Schema file that defines additional attributes and relationships",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "When sub-classing, this defines the sub-class entity name"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

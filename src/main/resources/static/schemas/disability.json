@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "description": "Lack or inadequate strength or ability.",
+  "required": [
+    "disabilityCode",
+    "disabilityName"
+  ],
+  "properties": {
+    "disabilityCode": {
+      "type": "string",
+      "description": "Code of the disability"
+    },
+    "disabilityName": {
+      "type": "string",
+      "description": "Name of the disability"
+    },
+    "validFor": {
+      "$ref": "_definitions.json#/definitions/TimePeriod"
+    },
+    "@baseType": {
+      "type": "string",
+      "description": "When sub-classing, this defines the super-class"
+    },
+    "@schemaLocation": {
+      "type": "string",
+      "description": "A URI to a JSON-Schema file that defines additional attributes and relationships",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "When sub-classing, this defines the sub-class entity name"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

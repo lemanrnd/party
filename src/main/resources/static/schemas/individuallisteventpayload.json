@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "description": "The event data structure",
+  "properties": {
+    "individual": {
+      "type": "array",
+      "items": {
+        "$ref": "_definitions.json#/definitions/Individual"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

@@ -1,0 +1,1 @@
+ALTER TABLE ONLY organization ADD COLUMN industry character varying(255);

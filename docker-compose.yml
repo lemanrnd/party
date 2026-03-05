@@ -1,0 +1,55 @@
+version: '3.1'
+services:
+  app:
+    container_name: app
+    image: barispia/party:v1.1
+    build: ./
+    depends_on:
+      - postgresql_db
+      - mongo_db
+      - kafka
+    ports:
+      - 8092:8092
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgresql_db:5432/party_management
+      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/party_management
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+  postgresql_db:
+    container_name: postgresql
+    image: postgres:11.1-alpine
+    ports:
+      - 5432:5432
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=party_management
+      - POSTGRES_PASSWORD=pia2020
+      - POSTGRES_USER=postgres
+  mongo_db:
+    image: mongo
+    container_name: mongodb
+    ports:
+      - 27017:27017
+    restart: unless-stopped
+  zookeeper:
+    image: zookeeper
+    container_name: zookeeper
+    ports:
+      - 2181:2181
+    restart: unless-stopped
+  kafka:
+    image: wurstmeister/kafka
+    container_name: kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - 9092:9092
+    restart: unless-stopped
+    environment:
+      KAFKA_ADVERTISED_HOST_NAME: kafka
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    ports:
+      - "6831:6831/udp"
+      - "16686:16686"
+    restart: unless-stopped

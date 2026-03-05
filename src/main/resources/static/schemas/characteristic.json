@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "description": "Describes a given characteristic of an object or entity through a name/value pair.",
+  "required": [
+    "name",
+    "value"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the characteristic"
+    },
+    "valueType": {
+      "type": "string",
+      "description": "Data type of the value of the characteristic"
+    },
+    "value": {
+      "$ref": "_definitions.json#/definitions/Any",
+      "description": "The value of the characteristic"
+    },
+    "@baseType": {
+      "type": "string",
+      "description": "When sub-classing, this defines the super-class"
+    },
+    "@schemaLocation": {
+      "type": "string",
+      "description": "A URI to a JSON-Schema file that defines additional attributes and relationships",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "When sub-classing, this defines the sub-class entity name"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

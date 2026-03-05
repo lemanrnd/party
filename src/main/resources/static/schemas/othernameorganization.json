@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "description": "Keeps track of other names, for example the old name of an organization.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Organization name (department name for example)"
+    },
+    "nameType": {
+      "type": "string",
+      "description": "Co. , Inc. , Ltd. , Pty Ltd. , Plc; , Gmbh"
+    },
+    "tradingName": {
+      "type": "string",
+      "description": "The name that the organization trades under"
+    },
+    "validFor": {
+      "$ref": "_definitions.json#/definitions/TimePeriod"
+    },
+    "@baseType": {
+      "type": "string",
+      "description": "When sub-classing, this defines the super-class"
+    },
+    "@schemaLocation": {
+      "type": "string",
+      "description": "A URI to a JSON-Schema file that defines additional attributes and relationships",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "When sub-classing, this defines the sub-class entity name"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

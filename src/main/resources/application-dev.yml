@@ -1,0 +1,160 @@
+application: #defining application access informations and application limitations while runnning
+  url: http://localhost:8092                   #application url http://<IP:port>
+  schemaValidationEnabled: true                #used by common-core.Enable/disable schema validation
+  okhttpConnectTimeout: 10                     #sets the default connect timeout for new connections(seconds)
+  okhttpReadTimeout: 10                        #sets the default read timeout for new connections(seconds
+  okhttpWriteTimeout: 10                       #sets the default write timeout for new connections(seconds)
+  retryPermitCodes: 408                        #spring retry function will not retry with these http codes, used by common-core
+  version: ^dev.version^                       #version of running MS
+  queryLimit: 40
+  e-tag-enabled: true
+  tenancy-enabled: false
+  multi-realm: false
+
+full-href:
+  enabled: false
+  service-url: http://localhost:8040/api/hrefMapManagement/v1
+
+server: #server properties
+  port: 8092                                   #server port
+  max-http-header-size: 48000                  #maximum size of the http message header(KB)
+  servlet:
+    context-path: /api/partyManagement/v4/     #the name of the URL at which we access the application
+    encoding: #whether to force the encoding to the configured charset on HTTP requests and responses
+      force: true
+
+spring:
+  application:
+    name: partymanagement                      #spring application name
+  kafka:
+    enabled: true
+    bootstrap-servers: http://localhost:9092    #url of kafka cluster
+    single-topic: false                         #contains records or a collection of messages
+    single-topic-name: PAM_EVENTS               #topic name
+    multiple-topic: #contains create,delete,attribute,state topics
+      create: PAM_CREATE_EVENT
+      delete: PAM_DELETE_EVENT
+      attribute: PAM_ATTRIBUTE_EVENT
+      state: PAM_STATE_EVENT
+      list: PAM_LIST_EVENT
+      retrieve: PAM_RETRIEVE_EVENT
+    disabled-events: list, retrieve
+  datasource: #DB connection informations
+    driver-class-name: org.postgresql.Driver      #DB driver name
+    url: jdbc:postgresql://localhost:5432/party_management?useUnicode=yes&characterEncoding=UTF-8    #DB url 
+    platform: platform                          #DB platform name
+    username: postgres                          #DB user name
+    password: pia2020                           #DB user password
+  jpa: #jpa base configuration, hibernate jpa auto configuration
+    show-sql: false                              #whether to enable logging of SQL statements
+    hibernate:
+      ddl-auto: validate                        #DDL mode. This is actually a shortcut for the "hibernate.hbm2ddl.auto" property
+    database: POSTGRESQL                        #DB type
+  flyway: #provides version control for your database
+    enabled: true                               #whether to enable flyway
+  opentracing: #jaeger is an open source distributed tracing system that is compatible with the opentracing specification
+    jaeger:
+      enabled: false                             #whether to enable jaeger
+    # udp-sender:
+    # host: localhost
+    # port: portnumber
+logging:
+  level:
+    org:
+      zalando:
+        logbook: TRACE
+    root: ERROR
+    com:
+      pia: DEBUG
+
+logbook: #logbook is an extensible java library
+  obfuscate: #list of header names that need obfuscation
+    headers:
+      - Authorization
+      - X-Secret
+    parameters:
+      - access_token
+      - password
+    write:
+      chunk-size: 1000                          #splits log lines into smaller chunks of size up-to chunk-size
+
+# ========= KeyCloak ==========
+keycloak: #keycloak is an open source identity and access management solution
+  realm: orbitant-realm                         #name of the realm this is required
+  auth-server-url: https://diam-dev.kubernetes.pia-team.com/auth    #the base URL of the keycloak server
+  resource: orbitant-backend-client             #the client-id of the application. Each application has a client-id that is used to identify the application
+  bearer-only: true           #this should be set to true for services. if enabled the adapter will not attempt to authenticate users, but only verify bearer tokens
+  use-resource-role-mappings: true              #if set to true, the adapter will look inside the token for application level role mappings for the user
+  cors: true                                    #this enables cors support. it will handle cors preflight requests
+  cors-max-age: 1000                            #if cors is enabled, this sets the value of the Access-Control-Max-Age header
+  cors-allowed-methods: "POST, PUT, DELETE, GET, OPTIONS, PATCH"    #if cors is enabled, this sets the value of the Access-Control-Allow-Methods header
+  cors-exposed-headers: "WWW-Authenticate,accept,content-type"      #if cors is enabled, this sets the value of the Access-Control-Expose-Headers header
+  credentials: #specify the credentials of the application
+    secret: e7ac0e82-7392-4f6d-8e06-f2a6be55e6ae
+  security-constraints: #a security constraint is used to define the access privileges to a collection of resources using their URL mapping
+    - auth-roles:
+        - party-management
+      security-collections:
+        - name: Party Management
+          patterns: #endpoints where keycloak enable
+            - /individual/*
+            - /organization/*
+            - /hub/*
+  enabled: false
+# ========= KeyCloak ==========
+
+management: #prometheus configurations
+  endpoints:
+    web:
+      exposure:
+        include: info, health, metrics, prometheus    #the include property lists the IDs of the endpoints that are exposed
+  metrics: #prometheus metric configurations
+    tags:
+      application: ${spring.application.name}         #application name reference for prometheus
+
+configured-value:
+  enabled: false
+  service-url: https://dnext-dev.kubernetes.pia-team.com/configurationManagement/v1/api
+  refresh: 3600000
+  keycloak:
+    realm: orbitant-realm
+    auth-server-url: https://diam-dev.kubernetes.pia-team.com/auth
+    resource: orbitant-backend-client
+    credentials:
+      secret: e7ac0e82-7392-4f6d-8e06-f2a6be55e6ae
+      username: dnext.demo@pia-team.com
+      password: pia2020
+    enabled: true
+  path:
+    #common
+    valueType: characteristic-value-types
+    units: unit-of-measures
+    gender: genders
+    mediumType: medium-types
+    contactType: medium-characteristic-contact-types
+    #both individual and organization
+    creditAgencyName: credit-agency-names
+    creditAgencyType: credit-agency-types
+    taxType: tax-types
+    #individual
+    aristocraticTitle: aristocratic-titles
+    generation: generations
+    maritalStatus: marital-statuses
+    title: individual-titles
+    individualStatus: individual-statuses
+    disabilityCode: disability-codes
+    disabilityName: disability-names
+    individualIdentificationType: individual-identification-types
+    languageCode: language-codes
+    languageName: language-names
+    proficiency: proficiencies
+    evaluatedLevel: evaluated-levels
+    skillCode: skill-codes
+    skillName: skill-names
+    #organization
+    nameType: organization-name-types
+    organizationType: organization-types
+    organizationStatus: organization-statuses
+    organizationIdentificationType: organization-identification-types
+    relationshipType: relationship-types
+    organizationIssuingAuthority: organization-issuing-authorities

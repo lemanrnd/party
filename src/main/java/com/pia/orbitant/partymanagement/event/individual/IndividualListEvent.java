@@ -1,0 +1,32 @@
+package com.pia.orbitant.partymanagement.event.individual;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.pia.orbitant.common.core.event.AbstractEvent;
+import com.pia.orbitant.partymanagement.event.individual.payload.IndividualListEventPayload;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Getter;
+import lombok.Setter;
+import org.springframework.validation.annotation.Validated;
+
+import javax.validation.Valid;
+
+@Getter
+@Setter
+@ApiModel(description = "The notification data structure")
+@Validated
+public class IndividualListEvent extends AbstractEvent {
+
+    @ApiModelProperty(value = "Reference of the ProcessFlow")
+    @JsonProperty("href")
+    private String href = null;
+
+    @ApiModelProperty(value = "Identifier of the Process flow")
+    @JsonProperty("id")
+    private String id = null;
+
+    @ApiModelProperty(value = "")
+    @Valid
+    @JsonProperty("event")
+    private IndividualListEventPayload event = null;
+}

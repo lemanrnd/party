@@ -1,0 +1,57 @@
+{
+  "type": "object",
+  "description": "Represents our registration of information used as proof of identity by an individual (passport, national identity card, drivers license, social security number, birth certificate)",
+  "required": [
+    "identificationId",
+    "identificationType"
+  ],
+  "properties": {
+    "identificationId": {
+      "type": "string",
+      "description": "Identifier"
+    },
+    "identificationType": {
+      "type": "string",
+      "description": "Identification type (passport, national identity card, drivers license, social security number, birth certificate)"
+    },
+    "issuingAuthority": {
+      "type": "string",
+      "description": "Authority which has issued the identifier, such as: social security, town hall"
+    },
+    "issuingDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date at which the identifier was issued"
+    },
+    "attachment": {
+      "$ref": "_definitions.json#/definitions/AttachmentRefOrValue"
+    },
+    "validFor": {
+      "$ref": "_definitions.json#/definitions/TimePeriod",
+      "description": "The period for which the identification information is valid."
+    },
+    "documentNumber": {
+      "type": "string",
+      "description": "The identity card document number"
+    },
+    "@baseType": {
+      "type": "string",
+      "description": "When sub-classing, this defines the super-class"
+    },
+    "@schemaLocation": {
+      "type": "string",
+      "description": "A URI to a JSON-Schema file that defines additional attributes and relationships",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "When sub-classing, this defines the sub-class entity name"
+    },
+    "issuingCountry": {
+      "type": "string",
+      "description": "Country which has issued the identifier"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

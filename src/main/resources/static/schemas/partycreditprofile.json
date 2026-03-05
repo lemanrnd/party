@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "description": "An individual might be evaluated for its worthiness and this evaluation might be based on a credit rating given by a credit agency.",
+  "required": [
+    "creditAgencyName",
+    "ratingScore"
+  ],
+  "properties": {
+    "creditAgencyName": {
+      "type": "string",
+      "description": "Name of the credit agency giving the score"
+    },
+    "creditAgencyType": {
+      "type": "string",
+      "description": "Type of the credit agency giving the score"
+    },
+    "ratingReference": {
+      "type": "string",
+      "description": "Reference corresponding to the credit rating"
+    },
+    "ratingScore": {
+      "type": "integer",
+      "description": "A measure of a party\u2019s creditworthiness calculated on the basis of a combination of factors such as their income and credit history"
+    },
+    "validFor": {
+      "$ref": "_definitions.json#/definitions/TimePeriod"
+    },
+    "@baseType": {
+      "type": "string",
+      "description": "When sub-classing, this defines the super-class"
+    },
+    "@schemaLocation": {
+      "type": "string",
+      "description": "A URI to a JSON-Schema file that defines additional attributes and relationships",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "When sub-classing, this defines the sub-class entity name"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

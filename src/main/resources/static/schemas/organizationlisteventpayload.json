@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "description": "The event data structure",
+  "properties": {
+    "organization": {
+      "type": "array",
+      "items": {
+        "$ref": "_definitions.json#/definitions/Organization"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

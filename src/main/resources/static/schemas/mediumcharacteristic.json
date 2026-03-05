@@ -1,0 +1,87 @@
+{
+  "type": "object",
+  "description": "Describes the contact medium characteristics that could be used to contact a party (an individual or an organization)",
+  "properties": {
+    "city": {
+      "type": "string",
+      "description": "The city"
+    },
+    "contactType": {
+      "type": "string",
+      "description": "The type of contact, for example: phone number such as mobile, fixed home, fixed office. postal address such as shipping instalation\u2026"
+    },
+    "country": {
+      "type": "string",
+      "description": "The country"
+    },
+    "emailAddress": {
+      "type": "string",
+      "description": "Full email address in standard format"
+    },
+    "faxNumber": {
+      "type": "string",
+      "description": "The fax number of the contact"
+    },
+    "phoneNumber": {
+      "type": "string",
+      "description": "The primary phone number of the contact"
+    },
+    "place": {
+      "type": "array",
+      "items": {
+        "$ref": "_definitions.json#/definitions/RelatedPlaceRef"
+      }
+    },
+    "postCode": {
+      "type": "string",
+      "description": "Postcode"
+    },
+    "socialNetworkId": {
+      "type": "string",
+      "description": "Identifier as a member of a social network"
+    },
+    "stateOrProvince": {
+      "type": "string",
+      "description": "State or province"
+    },
+    "street1": {
+      "type": "string",
+      "description": "Describes the street"
+    },
+    "street2": {
+      "type": "string",
+      "description": "Complementary street description"
+    },
+    "town": {
+      "type": "string",
+      "description": "The town. A town is a compactly settled area usually larger than a village but smaller than a city (Turkey: Ilce) e.g. Pendik"
+    },
+    "locality": {
+      "type": "string",
+      "description": "Neighborhood, village or other locality. e.g. Gencosman Mah."
+    },
+    "buildingNumber": {
+      "type": "string",
+      "description": "The street number of the building. e.g. 25"
+    },
+    "unitNumber": {
+      "type": "string",
+      "description": "Number of the interior unit within a building, such as a flat, apartment or office number. e.g. Daire:8"
+    },
+    "@baseType": {
+      "type": "string",
+      "description": "When sub-classing, this defines the super-class"
+    },
+    "@schemaLocation": {
+      "type": "string",
+      "description": "A URI to a JSON-Schema file that defines additional attributes and relationships",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "When sub-classing, this defines the sub-class entity name"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

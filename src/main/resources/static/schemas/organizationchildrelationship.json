@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "description": "Child references of an organization in a structure of organizations.",
+  "required": [
+    "relationshipType",
+    "organization"
+  ],
+  "properties": {
+    "relationshipType": {
+      "type": "string",
+      "description": "Type of the relationship. Could be juridical, hierarchical, geographical, functional for example."
+    },
+    "organization": {
+      "$ref": "_definitions.json#/definitions/OrganizationRef"
+    },
+    "@baseType": {
+      "type": "string",
+      "description": "When sub-classing, this defines the super-class"
+    },
+    "@schemaLocation": {
+      "type": "string",
+      "description": "A URI to a JSON-Schema file that defines additional attributes and relationships",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "When sub-classing, this defines the sub-class entity name"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

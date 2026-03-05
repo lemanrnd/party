@@ -1,0 +1,1 @@
+ALTER TABLE market_segment_ref ADD COLUMN name character varying(255);

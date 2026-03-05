@@ -1,0 +1,256 @@
+#region application config for dev-boxes
+APPLICATION_URL: http://0.0.0.0:8092
+APPLICATION_VERSION: @project.version@
+APPLICATION_SCHEMA_VALIDATION_ENABLED: true
+APPLICATION_TENANCY_ENABLED: true
+APPLICATION_ADMIN_TENANT_ID: 34
+APPLICATION_TENANT_ID_FIELD: tenantId
+APPLICATION_MULTI_REALM: false
+#endregion application config for dev-boxes
+
+APPLICATION_E_TAG_ENABLED: true
+
+#region server config for dev-boxes
+SERVER_PORT: 8092
+SERVER_SERVLET_CONTEXT_PATH: http://0.0.0.0:8092/api/partyManagement/v4/
+#endregion server config for dev-boxes
+
+
+#region spring kafka for dev-boxes
+SPRING_KAFKA_ENABLED: true
+SPRING_KAFKA_BOOTSTRAP_SERVERS: http://kafka:9092
+SPRING_KAFKA_SINGLE_TOPIC: false
+SPRING_KAFKA_SINGLE_TOPIC_NAME: PAM_EVENTS
+SPRING_KAFKA_MULTIPLE_TOPIC_CREATE: PAM_CREATE_EVENT
+SPRING_KAFKA_MULTIPLE_TOPIC_DELETE: PAM_DELETE_EVENT
+SPRING_KAFKA_MULTIPLE_TOPIC_ATTRIBUTE: PAM_ATTRIBUTE_EVENT
+SPRING_KAFKA_MULTIPLE_TOPIC_STATE: PAM_STATE_EVENT
+SPRING_KAFKA_MULTIPLE_TOPIC_LIST: PAM_LIST_EVENT
+SPRING_KAFKA_MULTIPLE_TOPIC_RETRIEVE: PAM_RETRIEVE_EVENT
+SPRING_KAFKA_DISABLED_EVENTS: list, retrieve
+#endregion spring kafka for dev-boxes
+
+#region spring config for dev-boxes
+SPRING_APPLICATION_NAME: Orbitant Party Management
+SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+SPRING_JPA_DATABASE: POSTGRESQL
+SPRING_FLYWAY_ENABLED: true
+SPRING_OPENTRACING_JAEGER_ENABLED: false
+SPRING_OPENTRACING_JAEGER_HOST: localhost
+SPRING_OPENTRACING_JAEGER_PORT: portNumber
+#endregion spring config for dev-boxes
+
+#region postgres config
+SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+SPRING_DATASOURCE_DB_NAME: party_management
+SPRING_DATASOURCE_DB_PORT: 5432
+SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:${SPRING_DATASOURCE_DB_PORT}/${SPRING_DATASOURCE_DB_NAME}?useUnicode=yes&characterEncoding=UTF-8
+SPRING_DATASOURCE_USERNAME: postgres
+SPRING_DATASOURCE_PASSWORD: postgres
+#endregion postgres config
+
+#region iam_type config for dev-boxes
+IAM_TYPE: keycloak # keycloak, wso2 ...
+#endregion iam_type config for dev-boxes
+
+#region keycloak config for dev-boxes
+KEYCLOAK_AUTH_SERVER_URL: http://keycloak/auth
+KEYCLOAK_RESOURCE: orbitant-backend-client
+KEYCLOAK_CREDENTIALS_SECRET: e7ac0e82-7392-4f6d-8e06-f2a6be55e6ae
+KEYCLOAK_BEARER_ONLY: true
+KEYCLOAK_REALM: orbitant-realm
+KEYCLOAK_ENABLED: true
+#endregion keycloak config for dev-boxes
+
+WSO2_ENABLED: false
+
+FULL_HREF_ENABLED: false
+FULL_HREF_SERVICE_URL: http://href-map/api/hrefMapManagement/v1/
+
+#region configured keycloak config for dev-boxes
+CONFIGURED_VALUE_ENABLED: false
+CONFIGURED_VALUE_SERVICE_URL: http://configuration-management/api/configurationManagement/v1/
+CONFIGURED_VALUE_KEYCLOAK_REALM: orbitant
+CONFIGURED_VALUE_KEYCLOAK_AUTH_SERVER_URL: http://keycloak/auth
+CONFIGURED_VALUE_KEYCLOAK_RESOURCE: orbitant-backend-client
+CONFIGURED_VALUE_KEYCLOAK_CREDENTIALS_SECRET: e7ac0e82-7392-4f6d-8e06-f2a6be55e6ae
+CONFIGURED_VALUE_KEYCLOAK_CREDENTIALS_USERNAME: admin
+CONFIGURED_VALUE_KEYCLOAK_CREDENTIALS_PASSWORD: admin
+CONFIGURED_VALUE_KEYCLOAK_ENABLED: true
+#endregion configured keycloak config for dev-boxes
+
+
+
+application: #defining application access information and application limitations while runnning
+  url: ${APPLICATION_URL}                   #application url http://<IP:port>
+  schemaValidationEnabled: ${APPLICATION_SCHEMA_VALIDATION_ENABLED}                #used by common-core.Enable/disable schema validation
+  okhttpConnectTimeout: 10                     #sets the default connect timeout for new connections(seconds)
+  okhttpReadTimeout: 10                        #sets the default read timeout for new connections(seconds
+  okhttpWriteTimeout: 10                       #sets the default write timeout for new connections(seconds)
+  retryPermitCodes: 408                        #spring retry function will not retry with these http codes, used by common-core
+  version: ^dev.version^                       #version of running MS
+  queryLimit: 40
+  e-tag-enabled: ${APPLICATION_E_TAG_ENABLED}
+  tenancy-enabled: ${APPLICATION_TENANCY_ENABLED}
+  admin-tenant-id: ${APPLICATION_ADMIN_TENANT_ID}
+  multi-realm: ${APPLICATION_MULTI_REALM}
+  tenant-id-field: ${APPLICATION_TENANT_ID_FIELD}
+  s2s:
+    enabled: false
+
+server: #server properties
+  port: ${SERVER_PORT}                                   #server port
+  max-http-header-size: 48000                  #maximum size of the http message header(KB)
+  servlet:
+    context-path: ${SERVER_SERVLET_CONTEXT_PATH}     #the name of the URL at which we access the application
+    encoding: #whether to force the encoding to the configured charset on HTTP requests and responses
+      force: true
+
+spring:
+  application:
+    name: ${SPRING_APPLICATION_NAME}                      #spring application name
+  kafka:
+    enabled: ${SPRING_KAFKA_ENABLED}
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS}    #url of kafka cluster
+    single-topic: ${SPRING_KAFKA_SINGLE_TOPIC}                         #contains records or a collection of messages
+    single-topic-name: ${SPRING_KAFKA_SINGLE_TOPIC_NAME}               #topic name
+    multiple-topic: #contains create,delete,attribute,state topics
+      create: ${SPRING_KAFKA_MULTIPLE_TOPIC_CREATE}
+      delete: ${SPRING_KAFKA_MULTIPLE_TOPIC_DELETE}
+      attribute: ${SPRING_KAFKA_MULTIPLE_TOPIC_ATTRIBUTE}
+      state: ${SPRING_KAFKA_MULTIPLE_TOPIC_STATE}
+      list: ${SPRING_KAFKA_MULTIPLE_TOPIC_LIST}
+      retrieve: ${SPRING_KAFKA_MULTIPLE_TOPIC_RETRIEVE}
+    disabled-events: ${SPRING_KAFKA_DISABLED_EVENTS}
+  datasource: #DB connection informations
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME}      #DB driver name
+    url: ${SPRING_DATASOURCE_URL}8 #DB url                       #DB platform name
+    username: ${SPRING_DATASOURCE_USERNAME}   #DB user name
+    password: ${SPRING_DATASOURCE_PASSWORD}    #DB user password
+  jpa: #jpa base configuration, hibernate jpa auto configuration
+    show-sql: false                              #whether to enable logging of SQL statements
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO}                        #DDL mode. This is actually a shortcut for the "hibernate.hbm2ddl.auto" property
+    database: ${SPRING_JPA_DATABASE}                       #DB type
+  flyway: #provides version control for your database
+    enabled: ${SPRING_FLYWAY_ENABLED}                               #whether to enable flyway
+  opentracing: #jaeger is an open source distributed tracing system that is compatible with the opentracing specification
+    jaeger:
+      enabled: ${SPRING_OPENTRACING_JAEGER_ENABLED}                             #whether to enable jaeger
+    # udp-sender:
+    # host:  ${SPRING_OPENTRACING_JAEGER_HOST}
+    # port:  ${SPRING_OPENTRACING_JAEGER_PORT}
+
+logging:
+  level:
+    org:
+      zalando:
+        logbook: TRACE
+    root: ERROR
+    com:
+      pia: DEBUG
+
+logbook: #logbook is an extensible java library
+  obfuscate: #list of header names that need obfuscation
+    headers:
+      - Authorization
+      - X-Secret
+    parameters:
+      - access_token
+      - password
+    write:
+      chunk-size: 1000                          #splits log lines into smaller chunks of size up-to chunk-size
+
+# ========= KeyCloak ==========
+keycloak: #keycloak is an open source identity and access management solution
+  realm: ${KEYCLOAK_REALM}                        #name of the realm this is required
+  auth-server-url: ${KEYCLOAK_AUTH_SERVER_URL}    #the base URL of the keycloak server
+  resource: ${KEYCLOAK_RESOURCE}             #the client-id of the application. Each application has a client-id that is used to identify the application
+  bearer-only: ${KEYCLOAK_BEARER_ONLY}           #this should be set to true for services. if enabled the adapter will not attempt to authenticate users, but only verify bearer tokens
+  use-resource-role-mappings: true              #if set to true, the adapter will look inside the token for application level role mappings for the user
+  cors: true                                    #this enables cors support. it will handle cors preflight requests
+  cors-max-age: 1000                            #if cors is enabled, this sets the value of the Access-Control-Max-Age header
+  cors-allowed-methods: "POST, PUT, DELETE, GET, OPTIONS, PATCH"    #if cors is enabled, this sets the value of the Access-Control-Allow-Methods header
+  cors-exposed-headers: "WWW-Authenticate,accept,content-type"      #if cors is enabled, this sets the value of the Access-Control-Expose-Headers header
+  credentials: #specify the credentials of the application
+    secret: ${KEYCLOAK_CREDENTIALS_SECRET}
+  security-constraints: #a security constraint is used to define the access privileges to a collection of resources using their URL mapping
+    - auth-roles:
+        - party-management
+      security-collections:
+        - name: Party Management
+          patterns: #endpoints where keycloak enable
+            - /individual/*
+            - /organization/*
+            - /hub/*
+  enabled: ${KEYCLOAK_ENABLED}
+# ========= KeyCloak ==========
+
+management: #prometheus configurations
+  endpoints:
+    web:
+      exposure:
+        include: info, health, metrics, prometheus    #the include property lists the IDs of the endpoints that are exposed
+  metrics: #prometheus metric configurations
+    tags:
+      application: ${spring.application.name}         #application name reference for prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    livenessstate:
+      enabled: true # http://localhost:8092/api/partyManagement/v4/actuator/health/liveness
+    readinessstate:
+      enabled: true # http://localhost:8092/api/partyManagement/v4/actuator/health/readiness
+
+configured-value:
+  enabled: ${CONFIGURED_VALUE_ENABLED}
+  service-url: ${CONFIGURED_VALUE_SERVICE_URL}
+  refresh: 3600000
+  keycloak:
+    realm: ${CONFIGURED_VALUE_KEYCLOAK_REALM}
+    auth-server-url: ${CONFIGURED_VALUE_KEYCLOAK_AUTH_SERVER_URL}
+    resource: ${CONFIGURED_VALUE_KEYCLOAK_RESOURCE}
+    credentials:
+      secret: ${CONFIGURED_VALUE_KEYCLOAK_CREDENTIALS_SECRET}
+      username: ${CONFIGURED_VALUE_KEYCLOAK_CREDENTIALS_USERNAME}
+      password: ${CONFIGURED_VALUE_KEYCLOAK_CREDENTIALS_PASSWORD}
+    enabled: ${CONFIGURED_VALUE_KEYCLOAK_ENABLED}
+  path:
+    #common
+    valueType: characteristic-value-types
+    units: unit-of-measures
+    gender: genders
+    mediumType: medium-types
+    contactType: medium-characteristic-contact-types
+    #both individual and organization
+    creditAgencyName: credit-agency-names
+    creditAgencyType: credit-agency-types
+    taxType: tax-types
+    #individual
+    aristocraticTitle: aristocratic-titles
+    generation: generations
+    maritalStatus: marital-statuses
+    title: individual-titles
+    individualStatus: individual-statuses
+    disabilityCode: disability-codes
+    disabilityName: disability-names
+    individualIdentificationType: individual-identification-types
+    languageCode: language-codes
+    languageName: language-names
+    proficiency: proficiencies
+    evaluatedLevel: evaluated-levels
+    skillCode: skill-codes
+    skillName: skill-names
+    #organization
+    nameType: organization-name-types
+    organizationType: organization-types
+    organizationStatus: organization-statuses
+    organizationIdentificationType: organization-identification-types
+    relationshipType: relationship-types
+    organizationIssuingAuthority: organization-issuing-authorities
+
+full-href:
+  enabled: ${FULL_HREF_ENABLED}
+  service-url: ${FULL_HREF_SERVICE_URL}

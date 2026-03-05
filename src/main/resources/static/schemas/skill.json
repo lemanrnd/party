@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "description": "Skills evaluated for an individual with a level and possibly with a limited validity when an obsolescence is defined (Ex: the first-aid certificate first level is limited to one year and an update training is required each year to keep the level).",
+  "required": [
+    "skillCode",
+    "skillName"
+  ],
+  "properties": {
+    "comment": {
+      "type": "string",
+      "description": "A free text comment linked to the evaluation done"
+    },
+    "evaluatedLevel": {
+      "type": "string",
+      "description": "Level of expertise in a skill evaluated for an individual"
+    },
+    "skillCode": {
+      "type": "string",
+      "description": "Code of the skill"
+    },
+    "skillName": {
+      "type": "string",
+      "description": "Name of the skill such as Java language,\u2026"
+    },
+    "validFor": {
+      "$ref": "_definitions.json#/definitions/TimePeriod"
+    },
+    "@baseType": {
+      "type": "string",
+      "description": "When sub-classing, this defines the super-class"
+    },
+    "@schemaLocation": {
+      "type": "string",
+      "description": "A URI to a JSON-Schema file that defines additional attributes and relationships",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "When sub-classing, this defines the sub-class entity name"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

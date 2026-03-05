@@ -1,0 +1,81 @@
+def vaultSecrets = [
+  [
+    path: "kv/orbitant/common/maven", secretValues: [
+      [envVar: 'MVN_SETTINGS',        vaultKey: 'pia-settings']
+    ]
+  ],
+]
+
+pipeline {
+  agent {
+    kubernetes {
+      label 'jenkins-party-builder'
+      yamlFile 'src/main/jenkins/builder-pod.yml'
+    }
+  }
+
+  options {
+    timestamps()
+    ansiColor('xterm')
+    disableConcurrentBuilds()
+  }
+
+  environment {
+    DOCKER_REGISTRY  = "registry.gitlab.com"
+    REGISTRY_CRED    = "registry.username.token"
+    REPO_URL         = "orbitant/party/party"
+    DOCKER_BUILDKIT  = "1"
+  }
+
+  stages {
+    stage("Init") {
+      steps {
+        script {
+          timestamp = sh(returnStdout: true, script: "TZ=UTC-3 date '+%Y%m%d-%H%M%S'").trim()
+          env.branchName = env.BRANCH_NAME;
+
+          if (env.BRANCH_NAME ==~ /^feature\/.*/) {
+            env.branchName = env.BRANCH_NAME - ~/^feature\//
+            env.buildNumber = "${env.branchName}-${timestamp}-${env.BUILD_NUMBER}".toLowerCase()
+          }
+          else if (env.BRANCH_NAME ==~ /^bugfix\/.*/) {
+            env.branchName = env.BRANCH_NAME - ~/^bugfix\//
+            env.buildNumber = "${env.branchName}-${timestamp}-${env.BUILD_NUMBER}".toLowerCase()
+          }
+          else if (env.BRANCH_NAME ==~ /^release\/.*/) {
+            env.branchName = env.BRANCH_NAME - ~/^release\//
+            env.buildNumber = "${env.branchName}-${env.BUILD_NUMBER}".toLowerCase()
+          }
+
+          print("Build number is generated to be ${env.buildNumber}")
+
+          withVault([vaultSecrets: vaultSecrets]) {
+            writeFile file: 'settings.xml', text: MVN_SETTINGS
+          }
+        }
+      }
+    }
+
+    stage('Build Docker Images') {
+      steps {
+        container('docker') {
+          script {
+            docker.build("${DOCKER_REGISTRY}/${REPO_URL}:${env.buildNumber}", "--label git-commit=${env.GIT_COMMIT} --secret id=mvn_settings,src=settings.xml -f src/main/docker/Dockerfile .")
+          }
+        }
+      }
+    }
+
+    stage('Push Docker Images') {
+      steps {
+        container('docker') {
+          script {
+            docker.withRegistry("https://${DOCKER_REGISTRY}", env.REGISTRY_CRED) {
+              docker.image("${DOCKER_REGISTRY}/${REPO_URL}:${env.buildNumber}").push()
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+application:
+  url: http://localhost:8092                   #application url http://<IP:port>
+  schemaValidationEnabled: true                #used by common-core.Enable/disable schema validation
+  okhttpConnectTimeout: 10                     #sets the default connect timeout for new connections(seconds)
+  okhttpReadTimeout: 10                        #sets the default read timeout for new connections(seconds
+  okhttpWriteTimeout: 10                       #sets the default write timeout for new connections(seconds)
+  retryPermitCodes: 408                        #spring retry function will not retry with these http codes, used by common-core
+  version: ^dev.version^                       #version of running MS
+  queryLimit: 40
+  e-tag-enabled: true
+  tenancy-enabled: true
+  multi-realm: false
+  multi-organization: true
+  multi-organization-header-name: organizationId
+  realms:
+    orbitant-realm:
+      resource: orbitant-backend-client
+      client-secret: e7ac0e82-7392-4f6d-8e06-f2a6be55e6ae
+    multi-realm-test:
+      resource: test-backend-client
+      client-secret: 2Nd7fpy8pVazLLy6q66qsZh2y9H7sXZq
+
+full-href:
+  enabled: false
+  service-url: http://localhost:8040/api/hrefMapManagement/v1
+
+server:
+  port: 8094
+  max-http-header-size: 48000
+  servlet:
+    context-path: /api/partyManagement/v4/
+    encoding:
+      force: true
+
+spring:
+  jpa: #jpa base configuration, hibernate jpa auto configuration
+    show-sql: false                              #whether to enable logging of SQL statements
+    hibernate:
+      ddl-auto: create-drop                        #DDL mode. This is actually a shortcut for the "hibernate.hbm2ddl.auto" property
+    database: POSTGRESQL
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: partymanagement
+  kafka:
+    producer:
+      bootstrap-servers: http://localhost:9092
+    consumer:
+      bootstrap-servers: http://localhost:9092
+    single-topic: false
+    single-topic-name: PAM_EVENTS
+    multiple-topic:
+      create: PAM_CREATE_EVENT
+      delete: PAM_DELETE_EVENT
+      attribute: PAM_ATTRIBUTE_EVENT
+      state: PAM_STATE_EVENT
+      list: PAM_LIST_EVENT
+      retrieve: PAM_RETRIEVE_EVENT
+    disabled-events:
+    enabled: true
+  flyway:
+    enabled: false
+
+logging:
+  level:
+    root: ERROR
+    com:
+      pia: DEBUG
+
+configured-value:
+  enabled: false
+  service-url: https://dnext-dev.kubernetes.pia-team.com/configurationManagement/v1/api
+  refresh: 3600000
+  keycloak:
+    realm: orbitant-realm
+    auth-server-url: https://diam-dev.kubernetes.pia-team.com/auth
+    resource: orbitant-backend-client
+    credentials:
+      secret: e7ac0e82-7392-4f6d-8e06-f2a6be55e6ae
+      username: dnext.demo@pia-team.com
+      password: pia2020
+    enabled: true
+  path:
+    #common
+    valueType: characteristic-value-types
+    units: unit-of-measures
+    gender: genders
+    mediumType: medium-types
+    contactType: medium-characteristic-contact-types
+    #both individual and organization
+    creditAgencyName: credit-agency-names
+    creditAgencyType: credit-agency-types
+    taxType: tax-types
+    #individual
+    aristocraticTitle: aristocratic-titles
+    generation: generations
+    maritalStatus: marital-statuses
+    title: individual-titles
+    individualStatus: individual-statuses
+    disabilityCode: disability-codes
+    disabilityName: disability-names
+    individualIdentificationType: individual-identification-types
+    languageCode: language-codes
+    languageName: language-names
+    proficiency: proficiencies
+    evaluatedLevel: evaluated-levels
+    skillCode: skill-codes
+    skillName: skill-names
+    #organization
+    nameType: organization-name-types
+    organizationType: organization-types
+    organizationStatus: organization-statuses
+    organizationIdentificationType: organization-identification-types
+    relationshipType: relationship-types
+    organizationIssuingAuthority: organization-issuing-authorities
+keycloak:
+  realm: multi-organization-test
+  auth-server-url: https://diam-dev.kubernetes.pia-team.com/auth/
+  resource: test-client
+  credentials:
+    secret: GHXZcGdmz7v7PKGytB5RWoDciw6J49GZ
+  use-resource-role-mappings: true
+  cors: true
+  cors-max-age: 1000
+  cors-allowed-methods: "POST, PUT, DELETE, GET, OPTIONS, PATCH"
+  cors-exposed-headers: "WWW-Authenticate,accept,content-type"
+  bearer-only: true
+  securityConstraints:
+    - authRoles:
+        - common-role
+      security-collections:
+        - name: Party Management
+          patterns: #endpoints where keycloak enable
+            - /individual/*
+            - /organization/*
+            - /hub/*
+  enabled: true
+
+junit:
+  multi-organization:
+    test-realm:
+      token-server-url: https://diam-dev.kubernetes.pia-team.com/auth/realms/multi-organization-test/protocol/openid-connect/token
+      authorized-user: multiorg@pia.com
+      authorized-user-password: pia2020
+      client-secret: GHXZcGdmz7v7PKGytB5RWoDciw6J49GZ
+      resource: test-client

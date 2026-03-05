@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "description": "A tax exemption certificate represents a tax exemption granted to a party (individual or organization) by a tax jurisdiction which may be a city, state, country,... An exemption has a certificate identifier (received from the jurisdiction that levied the tax) and a validity period. An exemption is per tax types and determines for each type of tax what portion of the tax is exempted (partial by percentage or complete) via the tax definition.",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier of the certificate of the tax exemption"
+    },
+    "attachment": {
+      "$ref": "_definitions.json#/definitions/AttachmentRefOrValue"
+    },
+    "taxDefinition": {
+      "type": "array",
+      "items": {
+        "$ref": "_definitions.json#/definitions/TaxDefinition"
+      }
+    },
+    "validFor": {
+      "$ref": "_definitions.json#/definitions/TimePeriod"
+    },
+    "@baseType": {
+      "type": "string",
+      "description": "When sub-classing, this defines the super-class"
+    },
+    "@schemaLocation": {
+      "type": "string",
+      "description": "A URI to a JSON-Schema file that defines additional attributes and relationships",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "When sub-classing, this defines the sub-class entity name"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

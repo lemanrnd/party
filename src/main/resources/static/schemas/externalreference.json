@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "description": "External reference of the individual or reference in other system",
+  "required": [
+    "id",
+    "externalReferenceType",
+    "name"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "unique identifier."
+    },
+    "externalReferenceType": {
+      "type": "string",
+      "description": "Type of the external reference"
+    },
+    "name": {
+      "type": "string",
+      "description": "External reference name"
+    },
+    "@baseType": {
+      "type": "string",
+      "description": "When sub-classing, this defines the super-class"
+    },
+    "@schemaLocation": {
+      "type": "string",
+      "description": "A URI to a JSON-Schema file that defines additional attributes and relationships",
+      "format": "uri"
+    },
+    "@type": {
+      "type": "string",
+      "description": "When sub-classing, this defines the sub-class entity name"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

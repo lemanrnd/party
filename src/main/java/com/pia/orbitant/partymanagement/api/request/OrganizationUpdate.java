@@ -1,0 +1,49 @@
+package com.pia.orbitant.partymanagement.api.request;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.pia.orbitant.common.core.config.blankvalidator.NullableOrNotBlank;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Getter;
+import lombok.Setter;
+import org.springframework.validation.annotation.Validated;
+
+import javax.annotation.Generated;
+
+/**
+ * Organization represents a group of people identified by shared interests or purpose. Examples
+ * include business, department and enterprise. Because of the complex nature of many businesses,
+ * both organizations and organization units are represented by the same data. Skipped properties:
+ * id,href
+ */
+@Getter
+@Setter
+@ApiModel(
+        description =
+                "Organization represents a group of people identified by shared interests or purpose. Examples include business, department and enterprise. Because of the complex nature of many businesses, both organizations and organization units are represented by the same data. Skipped properties: id,href",
+        value = "OrganizationUpdate")
+@Validated
+@Generated(
+        value = "io.swagger.codegen.v3.generators.java.SpringCodegen",
+        date = "2020-11-23T13:12:25.592184+03:00[Europe/Istanbul]")
+public class OrganizationUpdate extends BaseOrganizationRequest {
+
+    @ApiModelProperty(value = "Name that the organization (unit) trades under")
+    @NullableOrNotBlank
+    @JsonProperty("tradingName")
+    private String tradingName = null;
+
+    @ApiModelProperty(value = "When sub-classing, this defines the super-class")
+    @JsonProperty("@baseType")
+    private String baseType = null;
+
+    @ApiModelProperty(
+            value = "A URI to a JSON-Schema file that defines additional attributes and relationships")
+    @JsonProperty("@schemaLocation")
+    private String schemaLocation = null;
+
+    @ApiModelProperty(value = "When sub-classing, this defines the sub-class entity name")
+    @JsonProperty("@type")
+    private String type = null;
+
+}

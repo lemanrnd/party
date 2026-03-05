@@ -1,0 +1,137 @@
+application:
+  url: http://localhost:8092                   #application url http://<IP:port>
+  schemaValidationEnabled: true                #used by common-core.Enable/disable schema validation
+  okhttpConnectTimeout: 10                     #sets the default connect timeout for new connections(seconds)
+  okhttpReadTimeout: 10                        #sets the default read timeout for new connections(seconds
+  okhttpWriteTimeout: 10                       #sets the default write timeout for new connections(seconds)
+  retryPermitCodes: 408                        #spring retry function will not retry with these http codes, used by common-core
+  version: ^dev.version^                       #version of running MS
+  queryLimit: 40
+  e-tag-enabled: true
+  tenancy-enabled: true
+  multi-realm: false
+
+full-href:
+  enabled: false
+  service-url: http://localhost:8040/api/hrefMapManagement/v1
+
+server:
+  port: 8094
+  max-http-header-size: 48000
+  servlet:
+    context-path: /api/partyManagement/v4/
+    encoding:
+      force: true
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: partymanagement
+  kafka:
+    producer:
+      bootstrap-servers: http://localhost:9092
+    consumer:
+      bootstrap-servers: http://localhost:9092
+    single-topic: false
+    single-topic-name: PAM_EVENTS
+    multiple-topic:
+      create: PAM_CREATE_EVENT
+      delete: PAM_DELETE_EVENT
+      attribute: PAM_ATTRIBUTE_EVENT
+      state: PAM_STATE_EVENT
+      list: PAM_LIST_EVENT
+      retrieve: PAM_RETRIEVE_EVENT
+    disabled-events:
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database: POSTGRESQL
+  flyway:
+    enabled: false
+
+logging:
+  level:
+    root: ERROR
+    com:
+      pia: DEBUG
+
+configured-value:
+  enabled: false
+  service-url: https://dnext-dev.kubernetes.pia-team.com/configurationManagement/v1/api
+  refresh: 3600000
+  keycloak:
+    realm: orbitant-realm
+    auth-server-url: https://diam-dev.kubernetes.pia-team.com/auth
+    resource: orbitant-backend-client
+    credentials:
+      secret: e7ac0e82-7392-4f6d-8e06-f2a6be55e6ae
+      username: dnext.demo@pia-team.com
+      password: pia2020
+    enabled: true
+  path:
+    #common
+    valueType: characteristic-value-types
+    units: unit-of-measures
+    gender: genders
+    mediumType: medium-types
+    contactType: medium-characteristic-contact-types
+    #both individual and organization
+    creditAgencyName: credit-agency-names
+    creditAgencyType: credit-agency-types
+    taxType: tax-types
+    #individual
+    aristocraticTitle: aristocratic-titles
+    generation: generations
+    maritalStatus: marital-statuses
+    title: individual-titles
+    individualStatus: individual-statuses
+    disabilityCode: disability-codes
+    disabilityName: disability-names
+    individualIdentificationType: individual-identification-types
+    languageCode: language-codes
+    languageName: language-names
+    proficiency: proficiencies
+    evaluatedLevel: evaluated-levels
+    skillCode: skill-codes
+    skillName: skill-names
+    #organization
+    nameType: organization-name-types
+    organizationType: organization-types
+    organizationStatus: organization-statuses
+    organizationIdentificationType: organization-identification-types
+    relationshipType: relationship-types
+    organizationIssuingAuthority: organization-issuing-authorities
+
+    # ========= KeyCloak ==========
+keycloak: #keycloak is an open source identity and access management solution
+  realm: orbitant-realm                         #name of the realm this is required
+  auth-server-url: https://diam-dev.kubernetes.pia-team.com/auth/    #the base URL of the keycloak server
+  resource: orbitant-backend-client             #the client-id of the application. Each application has a client-id that is used to identify the application
+  bearer-only: true           #this should be set to true for services. if enabled the adapter will not attempt to authenticate users, but only verify bearer tokens
+  use-resource-role-mappings: true              #if set to true, the adapter will look inside the token for application level role mappings for the user
+  cors: true                                    #this enables cors support. it will handle cors preflight requests
+  cors-max-age: 1000                            #if cors is enabled, this sets the value of the Access-Control-Max-Age header
+  cors-allowed-methods: "POST, PUT, DELETE, GET, OPTIONS, PATCH"    #if cors is enabled, this sets the value of the Access-Control-Allow-Methods header
+  cors-exposed-headers: "WWW-Authenticate,accept,content-type"      #if cors is enabled, this sets the value of the Access-Control-Expose-Headers header
+  credentials: #specify the credentials of the application
+    secret: e7ac0e82-7392-4f6d-8e06-f2a6be55e6ae
+  security-constraints: #a security constraint is used to define the access privileges to a collection of resources using their URL mapping
+    - auth-roles:
+        - party-management
+      security-collections:
+        - name: Party Management
+          patterns: #endpoints where keycloak enable
+            - /individual/*
+            - /organization/*
+            - /hub/*
+  enabled: true
+    # ========= KeyCloak ==========
+
+junit:
+  token-server-url: https://diam-dev.kubernetes.pia-team.com/auth/realms/orbitant-realm/protocol/openid-connect/token
+  unprivileged-user: testuser
+  unprivileged-user-password: testuser
+  authorized-user: dnext.demo@pia-team.com
+  authorized-user-password: pia2020

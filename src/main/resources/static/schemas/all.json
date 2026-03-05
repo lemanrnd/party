@@ -1,0 +1,187 @@
+{
+  "oneOf": [
+    {
+      "$ref": "_definitions.json#/definitions/Any"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Attachment"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/AttachmentRef"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/AttachmentRefOrValue"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Characteristic"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/ContactMedium"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Disability"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/EntityRef"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/ExternalReference"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Individual"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Individual_Create"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Individual_Update"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualIdentification"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/LanguageAbility"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/MediumCharacteristic"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Organization"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Organization_Create"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Organization_Update"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationChildRelationship"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationIdentification"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationParentRelationship"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationRef"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OtherNameIndividual"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OtherNameOrganization"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Party"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/PartyCreditProfile"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Quantity"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/RelatedParty"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/RelatedPlaceRef"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Skill"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/TaxDefinition"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/TaxExemptionCertificate"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/TimePeriod"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/MarketSegmentRef"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/EventSubscription"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/EventSubscriptionInput"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationCreateEvent"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationCreateEventPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationListEvent"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationListEventPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationRetrieveEvent"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationRetrieveEventPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationAttributeValueChangeEvent"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationAttributeValueChangeEventPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationStateChangeEvent"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationStateChangeEventPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationDeleteEvent"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/OrganizationDeleteEventPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualCreateEvent"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualCreateEventPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualListEvent"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualListEventPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualRetrieveEvent"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualRetrieveEventPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualAttributeValueChangeEvent"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualAttributeValueChangeEventPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualStateChangeEvent"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualStateChangeEventPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualDeleteEvent"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/IndividualDeleteEventPayload"
+    },
+    {
+      "$ref": "_definitions.json#/definitions/Error"
+    }
+  ]
+}

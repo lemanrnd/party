@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "description": "The event data structure",
+  "properties": {
+    "organization": {
+      "description": "The involved resource data for the event",
+      "$ref": "_definitions.json#/definitions/Organization"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/schema#"
+}

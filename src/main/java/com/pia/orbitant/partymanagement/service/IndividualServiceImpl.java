@@ -37,6 +37,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -223,5 +224,66 @@ public class IndividualServiceImpl implements IndividualService {
         if (!dbTenantId.equals(tokenTenantId)) {
             throw ExceptionFactory.Forbidden.throwForbiddenException();
         }
+    }
+
+    private void lemMAnDeneM(List<Order> orders) throws OrbitantException {
+        for (Order o : orders) {
+            if (o != null) {
+                if (o.getStatus() != null) {
+                    if (o.getStatus().equals("NEW")) {
+                        if (o.getPrice() > 1000) {
+                            System.out.println("High value new order: " + o.getId());
+                            sendNotification(o);
+                            saveToDatabase(o);
+                        } else {
+                            System.out.println("Normal new order: " + o.getId());
+                            saveToDatabase(o);
+                        }
+                    } else if (o.getStatus().equals("CANCELLED")) {
+                        System.out.println("Order cancelled: " + o.getId());
+                        logCancelledOrder(o);
+                    } else {
+                        System.out.println("Unknown status");
+                    }
+                }
+            }
+        }
+    }
+
+    private void sendNotification(Order order) {
+        System.out.println("Sending notification for order: " + order.getId());
+    }
+
+    private void saveToDatabase(Order order) {
+        System.out.println("Saving order to database: " + order.getId());
+    }
+
+    private void logCancelledOrder(Order order) {
+        System.out.println("Logging cancelled order: " + order.getId());
+    }
+}
+
+class Order {
+
+    private String id;
+    private String status;
+    private double price;
+
+    public Order(String id, String status, double price) {
+        this.id = id;
+        this.status = status;
+        this.price = price;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public double getPrice() {
+        return price;
     }
 }
